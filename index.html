@@ -1,0 +1,1523 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dunia Kecil Bambi 🦌🌿</title>
+    
+    <!-- Google Fonts: Fredoka (Judul) & Nunito (Teks) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FFFDF7',
+                        creamSoft: '#F6F0E4',
+                        sage: '#8FA989',
+                        sageLight: '#E8F3E8',
+                        sageDark: '#5E7A58',
+                        caramel: '#D49A6A',
+                        caramelLight: '#EBC29E',
+                        caramelDark: '#9E683B',
+                        peach: '#FADCD9',
+                        peachDark: '#F2B5AF',
+                        honey: '#F4C46A',
+                        honeyLight: '#FEF4DC',
+                        bark: '#543C2C'
+                    },
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Nunito', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Variabel Tema Suasana Hutan */
+        :root {
+            --bg-main: #FFFDF7;
+            --bg-grad-1: rgba(232, 243, 232, 0.85);
+            --bg-grad-2: rgba(250, 220, 217, 0.75);
+            --bg-grad-3: rgba(244, 196, 106, 0.25);
+            --card-bg: rgba(255, 255, 255, 0.86);
+            --card-border: rgba(255, 255, 255, 0.95);
+            --text-primary: #543C2C;
+            --text-muted: rgba(84, 60, 44, 0.75);
+        }
+
+        body.theme-sunset {
+            --bg-main: #FFF3E6;
+            --bg-grad-1: rgba(250, 198, 165, 0.75);
+            --bg-grad-2: rgba(246, 184, 198, 0.65);
+            --bg-grad-3: rgba(244, 196, 106, 0.45);
+            --card-bg: rgba(255, 249, 242, 0.88);
+            --card-border: rgba(255, 235, 218, 0.95);
+            --text-primary: #543C2C;
+            --text-muted: rgba(84, 60, 44, 0.78);
+        }
+
+        body.theme-night {
+            --bg-main: #1F2933;
+            --bg-grad-1: rgba(45, 68, 62, 0.85);
+            --bg-grad-2: rgba(68, 56, 84, 0.75);
+            --bg-grad-3: rgba(244, 196, 106, 0.15);
+            --card-bg: rgba(39, 51, 64, 0.88);
+            --card-border: rgba(143, 169, 137, 0.35);
+            --text-primary: #F7F3E8;
+            --text-muted: rgba(247, 243, 232, 0.78);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(at 12% 12%, var(--bg-grad-1) 0px, transparent 52%),
+                radial-gradient(at 88% 18%, var(--bg-grad-2) 0px, transparent 52%),
+                radial-gradient(at 50% 90%, var(--bg-grad-3) 0px, transparent 60%);
+            color: var(--text-primary);
+            transition: background-color 0.5s ease, color 0.4s ease;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .theme-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid var(--card-border);
+            box-shadow: 0 10px 28px -8px rgba(84, 60, 44, 0.12);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        .theme-text { color: var(--text-primary); }
+        .theme-muted { color: var(--text-muted); }
+
+        /* Kunang-kunang Malam */
+        .firefly {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 9999px;
+            background: #F4C46A;
+            box-shadow: 0 0 10px 3px rgba(244, 196, 106, 0.85);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            animation: fireflyDrift 6s ease-in-out infinite alternate;
+        }
+        body.theme-night .firefly {
+            opacity: 0.9;
+        }
+
+        @keyframes fireflyDrift {
+            0% { transform: translate(0, 0) scale(0.85); }
+            50% { transform: translate(18px, -24px) scale(1.2); }
+            100% { transform: translate(-14px, -10px) scale(0.9); }
+        }
+
+        /* Animasi Maskot Bambi */
+        @keyframes bambiBreathe {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .bambi-breathe {
+            animation: bambiBreathe 3.4s ease-in-out infinite;
+        }
+
+        @keyframes eyeBlink {
+            0%, 92%, 96%, 100% { transform: scaleY(1); }
+            94%, 98% { transform: scaleY(0.08); }
+        }
+        .bambi-eye {
+            transform-origin: center;
+            transform-box: fill-box;
+            animation: eyeBlink 4.4s infinite;
+        }
+
+        @keyframes earWiggleL {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            55% { transform: rotate(7deg); }
+            80% { transform: rotate(-6deg); }
+        }
+        @keyframes earWiggleR {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(15deg); }
+            55% { transform: rotate(-7deg); }
+            80% { transform: rotate(6deg); }
+        }
+        .bambi-ear-left {
+            transform-origin: 85% 85%;
+            transform-box: fill-box;
+        }
+        .bambi-ear-right {
+            transform-origin: 15% 85%;
+            transform-box: fill-box;
+        }
+        .bambi-stage:hover .bambi-ear-left,
+        .anim-wiggle .bambi-ear-left {
+            animation: earWiggleL 0.75s ease-in-out;
+        }
+        .bambi-stage:hover .bambi-ear-right,
+        .anim-wiggle .bambi-ear-right {
+            animation: earWiggleR 0.75s ease-in-out;
+        }
+
+        @keyframes happyBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            30% { transform: translateY(-16px) scale(1.04, 0.96); }
+            65% { transform: translateY(-5px) scale(0.98, 1.02); }
+        }
+        .anim-bounce {
+            animation: happyBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Partikel Melayang */
+        @keyframes particleRise {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.7) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-75px) scale(1.25) rotate(22deg);
+            }
+        }
+        .particle-item {
+            position: absolute;
+            pointer-events: none;
+            animation: particleRise 1.3s ease-out forwards;
+        }
+
+        /* Roda Keberuntungan */
+        .wheel-rotator {
+            transition: transform 3.6s cubic-bezier(0.16, 0.68, 0.14, 0.99);
+        }
+
+        /* Amplop Interaktif */
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* Sembunyikan Scrollbar Horizontal pada Tab Bar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative">
+
+    <!-- Efek Kunang-Kunang Dekoratif (Muncul saat Mode Malam) -->
+    <div id="fireflyLayer" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <span class="firefly" style="top: 15%; left: 12%; animation-delay: 0s;"></span>
+        <span class="firefly" style="top: 28%; left: 82%; animation-delay: 1.2s;"></span>
+        <span class="firefly" style="top: 48%; left: 18%; animation-delay: 2.1s;"></span>
+        <span class="firefly" style="top: 62%; left: 88%; animation-delay: 0.7s;"></span>
+        <span class="firefly" style="top: 78%; left: 26%; animation-delay: 1.8s;"></span>
+        <span class="firefly" style="top: 22%; left: 54%; animation-delay: 2.8s;"></span>
+    </div>
+
+    <!-- Header Kontrol: Suasana Hutan & Audio -->
+    <header class="relative z-20 w-full max-w-4xl mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 theme-card px-3.5 py-1.5 rounded-full">
+            <span class="text-lg">🌿</span>
+            <span class="font-display font-bold text-sm sm:text-base theme-text">Dunia Kecil Bambi</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+            <!-- Toggle Tema Suasana -->
+            <div class="flex items-center theme-card p-1 rounded-full gap-1" role="group" aria-label="Pilih Suasana Hutan">
+                <button type="button" id="themeBtn-morning" class="theme-switch-btn px-2.5 py-1 rounded-full text-xs font-bold bg-honeyLight text-bark shadow-2xs transition-all cursor-pointer" title="Pagi Cerah">
+                    ☀️ <span class="hidden sm:inline">Pagi</span>
+                </button>
+                <button type="button" id="themeBtn-sunset" class="theme-switch-btn px-2.5 py-1 rounded-full text-xs font-bold theme-text hover:bg-peach/40 transition-all cursor-pointer" title="Sore Senja">
+                    🌅 <span class="hidden sm:inline">Sore</span>
+                </button>
+                <button type="button" id="themeBtn-night" class="theme-switch-btn px-2.5 py-1 rounded-full text-xs font-bold theme-text hover:bg-sage/30 transition-all cursor-pointer" title="Malam Kunang-kunang">
+                    🌙 <span class="hidden sm:inline">Malam</span>
+                </button>
+            </div>
+
+            <!-- Toggle Audio Web Audio API -->
+            <button type="button" id="audioToggleBtn" class="theme-card px-3 py-1.5 rounded-full text-xs font-bold theme-text hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center gap-1.5" title="Aktifkan/Matikan Suara Lonceng Hutan">
+                <span id="audioIcon">🔔</span>
+                <span id="audioText" class="hidden sm:inline">Suara: Aktif</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="relative z-10 flex-grow w-full max-w-3xl mx-auto px-4 py-2 sm:py-4 flex flex-col items-center">
+        
+        <!-- Sambutan Sahabat -->
+        <div class="text-center mb-2.5">
+            <span class="inline-block bg-peach text-bark font-display font-semibold text-xs sm:text-sm px-4 py-1 rounded-full shadow-2xs mb-1">
+                🦌 Zona Santai & Penyemangat Untuk <strong id="displayRecipientHeader">Bambi Kecil</strong> 🌿
+            </span>
+            <h1 class="font-display font-bold text-2xl sm:text-3xl theme-text leading-tight">
+                Halo...<span id="displayRecipientHero" class="text-caramel">Bambi Kecil</span>!
+            </h1>
+        </div>
+
+        <!-- Bar Level Persahabatan & XP -->
+        <div class="w-full max-w-md theme-card rounded-2xl px-4 py-2.5 mb-3">
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+                <span class="flex items-center gap-1.5 text-caramel">
+                    <span>🏅</span>
+                    <span id="levelBadgeText">Lv. 1 — Teman Sapa Hutan</span>
+                </span>
+                <span id="xpValueText" class="theme-muted">0 / 50 XP</span>
+            </div>
+            <div class="w-full h-2.5 bg-creamSoft rounded-full overflow-hidden border border-caramelLight/40">
+                <div id="xpFillBar" class="h-full bg-gradient-to-r from-sage via-honey to-caramel rounded-full transition-all duration-500" style="width: 10%;"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] theme-muted mt-1.5 font-semibold">
+                <span>⚡ Mood: <strong id="moodStatusText" class="text-sageDark">Ceria & Santai</strong></span>
+                <span>🍎 Cemilan: <strong id="snackCountText" class="text-caramel">0</strong></span>
+                <span>🏆 Rekor Game: <strong id="bestGameScoreText" class="theme-text">0</strong></span>
+            </div>
+        </div>
+
+        <!-- Panggung Maskot Bambi Kecil Interaktif -->
+        <div class="relative w-full max-w-md flex flex-col items-center justify-center my-1">
+            
+            <!-- Gelembung Ucapan Dinamis -->
+            <div id="speechBubbleBox" class="relative bg-white text-bark px-4 py-2.5 rounded-3xl shadow-md border-2 border-peachDark max-w-xs sm:max-w-sm text-center mb-1.5 transition-transform duration-200">
+                <p id="bambiSpeechText" class="font-display font-medium text-xs sm:text-sm leading-snug">
+                    "Halo sahabat baik! Yuk sapa aku, kasih cemilan, atau main mini-game seru di bawah! 🦌✨"
+                </p>
+                <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-white border-r-2 border-b-2 border-peachDark rotate-45"></div>
+            </div>
+
+            <!-- Container Partikel Efek -->
+            <div id="particleLayer" class="absolute inset-0 pointer-events-none z-30 overflow-visible"></div>
+
+            <!-- Maskot SVG Bambi Kecil -->
+            <div id="bambiMascotBox" class="bambi-stage bambi-breathe relative w-52 h-52 sm:w-60 sm:h-60 cursor-pointer flex items-center justify-center active:scale-95 transition-transform" title="Ketuk Bambi Kecil!">
+                <svg viewBox="0 0 260 260" class="w-full h-full drop-shadow-md overflow-visible" aria-label="Ilustrasi Maskot Bambi Kecil">
+                    <!-- Alas Rumput -->
+                    <ellipse cx="130" cy="236" rx="80" ry="14" fill="#CBE0C8" />
+                    <ellipse cx="130" cy="236" rx="55" ry="8" fill="#A9C7A5" opacity="0.7" />
+
+                    <!-- Ekor Kecil -->
+                    <path d="M168,182 Q188,172 184,188 Q180,198 166,194 Z" fill="#FFFDF7" stroke="#D49A6A" stroke-width="2"/>
+
+                    <!-- Kaki-kaki Rusa -->
+                    <rect x="98" y="195" width="12" height="38" rx="6" fill="#C28757" />
+                    <rect x="98" y="226" width="12" height="8" rx="4" fill="#543C2C" />
+                    <rect x="144" y="195" width="12" height="38" rx="6" fill="#C28757" />
+                    <rect x="144" y="226" width="12" height="8" rx="4" fill="#543C2C" />
+                    <rect x="112" y="198" width="13" height="40" rx="6.5" fill="#D49A6A" />
+                    <rect x="112" y="230" width="13" height="8" rx="4" fill="#543C2C" />
+                    <rect x="132" y="198" width="13" height="40" rx="6.5" fill="#D49A6A" />
+                    <rect x="132" y="230" width="13" height="8" rx="4" fill="#543C2C" />
+
+                    <!-- Badan Rusa -->
+                    <ellipse cx="132" cy="182" rx="42" ry="30" fill="#D49A6A" />
+                    <path d="M100,192 Q132,212 162,192 Q152,208 132,208 Q112,208 100,192 Z" fill="#FFF7EB" />
+
+                    <!-- Bintik-Bintik Punggung Putih -->
+                    <circle cx="142" cy="166" r="4" fill="#FFFDF7" opacity="0.95" />
+                    <circle cx="155" cy="173" r="3.5" fill="#FFFDF7" opacity="0.95" />
+                    <circle cx="132" cy="175" r="3" fill="#FFFDF7" opacity="0.9" />
+                    <circle cx="148" cy="183" r="3.5" fill="#FFFDF7" opacity="0.9" />
+
+                    <!-- Leher -->
+                    <path d="M98,142 L116,142 L120,175 L95,175 Z" fill="#D49A6A" />
+
+                    <!-- Kalung Bunga Default -->
+                    <g id="layerDefaultCollar">
+                        <path d="M94,164 Q108,172 122,163" stroke="#8FA989" stroke-width="5" stroke-linecap="round" fill="none"/>
+                        <circle cx="108" cy="168" r="5.5" fill="#FADCD9" />
+                        <circle cx="108" cy="168" r="2.2" fill="#F4C46A" />
+                    </g>
+
+                    <!-- AKSESORIS: Syal Rajut Hangat -->
+                    <g id="layerScarf" class="hidden">
+                        <path d="M90,158 Q108,169 125,157 L127,168 Q108,180 89,168 Z" fill="#E07A5F" stroke="#B8563C" stroke-width="1.5"/>
+                        <path d="M95,162 Q108,171 121,161" stroke="#F4C46A" stroke-width="2" stroke-dasharray="3,3" fill="none"/>
+                        <path d="M94,167 L88,192 L99,194 L103,169 Z" fill="#E07A5F" stroke="#B8563C" stroke-width="1.5"/>
+                        <line x1="88" y1="192" x2="87" y2="197" stroke="#F4C46A" stroke-width="2"/>
+                        <line x1="93" y1="193" x2="92" y2="198" stroke="#F4C46A" stroke-width="2"/>
+                        <line x1="98" y1="194" x2="98" y2="199" stroke="#F4C46A" stroke-width="2"/>
+                    </g>
+
+                    <!-- Telinga Kiri -->
+                    <g class="bambi-ear-left">
+                        <path d="M84,96 C54,74 44,96 74,114 C80,117 86,110 84,96 Z" fill="#D49A6A" />
+                        <path d="M81,99 C61,84 54,97 75,110 Z" fill="#FADCD9" />
+                    </g>
+
+                    <!-- Telinga Kanan -->
+                    <g class="bambi-ear-right">
+                        <path d="M132,96 C162,74 172,96 142,114 C136,117 130,110 132,96 Z" fill="#D49A6A" />
+                        <path d="M135,99 C155,84 162,97 141,110 Z" fill="#FADCD9" />
+                    </g>
+
+                    <!-- Tanduk Mungil -->
+                    <path d="M97,84 Q94,72 99,70 Q103,72 102,84 Z" fill="#EBC29E" />
+                    <path d="M119,84 Q122,72 117,70 Q113,72 114,84 Z" fill="#EBC29E" />
+
+                    <!-- Kepala Bambi -->
+                    <ellipse cx="108" cy="116" rx="34" ry="30" fill="#D49A6A" />
+                    <path d="M102,87 Q108,77 114,87 Q110,85 108,89 Q106,85 102,87 Z" fill="#C28757" />
+
+                    <!-- AKSESORIS: Mahkota Bunga Daisy -->
+                    <g id="layerCrown" class="hidden">
+                        <path d="M82,94 Q108,101 134,94" stroke="#5E7A58" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="88" cy="95" r="6.5" fill="#FFFFFF" />
+                        <circle cx="88" cy="95" r="2.8" fill="#F4C46A" />
+                        <circle cx="108" cy="97" r="7.5" fill="#FADCD9" />
+                        <circle cx="108" cy="97" r="3" fill="#D49A6A" />
+                        <circle cx="128" cy="95" r="6.5" fill="#FFFFFF" />
+                        <circle cx="128" cy="95" r="2.8" fill="#F4C46A" />
+                    </g>
+
+                    <!-- AKSESORIS: Topi Petualang -->
+                    <g id="layerHat" class="hidden">
+                        <ellipse cx="108" cy="90" rx="36" ry="9" fill="#8FA989" stroke="#543C2C" stroke-width="1.5"/>
+                        <path d="M86,90 C86,70 130,70 130,90 Z" fill="#A7C1A1" stroke="#543C2C" stroke-width="1.5"/>
+                        <path d="M86,86 Q108,90 130,86" stroke="#D49A6A" stroke-width="4" fill="none"/>
+                    </g>
+
+                    <!-- Wajah Bawah Krem -->
+                    <ellipse cx="108" cy="127" rx="22" ry="16" fill="#FFF7EB" />
+
+                    <!-- Mata Kiri & Kanan -->
+                    <g class="bambi-eye">
+                        <ellipse cx="93" cy="113" rx="5.5" ry="6.5" fill="#3D2B1F" />
+                        <circle cx="91" cy="110.5" r="2.2" fill="#FFFFFF" />
+                        <circle cx="95" cy="114.5" r="1" fill="#FFFFFF" />
+                        <path d="M87,110 L84,108" stroke="#3D2B1F" stroke-width="1.5" stroke-linecap="round"/>
+                    </g>
+                    <g class="bambi-eye">
+                        <ellipse cx="123" cy="113" rx="5.5" ry="6.5" fill="#3D2B1F" />
+                        <circle cx="121" cy="110.5" r="2.2" fill="#FFFFFF" />
+                        <circle cx="125" cy="114.5" r="1" fill="#FFFFFF" />
+                        <path d="M129,110 L132,108" stroke="#3D2B1F" stroke-width="1.5" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- AKSESORIS: Kacamata Keren -->
+                    <g id="layerGlasses" class="hidden">
+                        <line x1="76" y1="111" x2="140" y2="111" stroke="#2D231E" stroke-width="2.5"/>
+                        <rect x="82" y="106" width="21" height="14" rx="4" fill="#2D231E" stroke="#F4C46A" stroke-width="1.5"/>
+                        <rect x="113" y="106" width="21" height="14" rx="4" fill="#2D231E" stroke="#F4C46A" stroke-width="1.5"/>
+                        <line x1="86" y1="109" x2="91" y2="117" stroke="#FFFFFF" stroke-width="1.5" opacity="0.65" stroke-linecap="round"/>
+                        <line x1="117" y1="109" x2="122" y2="117" stroke="#FFFFFF" stroke-width="1.5" opacity="0.65" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Pipi Merona -->
+                    <ellipse cx="85" cy="123" rx="5.5" ry="3.2" fill="#F29E91" opacity="0.65" />
+                    <ellipse cx="131" cy="123" rx="5.5" ry="3.2" fill="#F29E91" opacity="0.65" />
+
+                    <!-- Hidung & Senyum -->
+                    <ellipse cx="108" cy="122" rx="4.2" ry="3" fill="#4A3222" />
+                    <circle cx="107" cy="121" r="1" fill="#FFFFFF" opacity="0.7" />
+                    <path d="M102,128 Q108,134 114,128" stroke="#543C2C" stroke-width="2" stroke-linecap="round" fill="none" />
+
+                    <!-- Bunga Rumput -->
+                    <g transform="translate(60, 224)">
+                        <path d="M6,12 L6,4" stroke="#5E7A58" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="6" cy="4" r="4.5" fill="#FADCD9"/>
+                        <circle cx="6" cy="4" r="1.8" fill="#F4C46A"/>
+                    </g>
+                    <g transform="translate(186, 226)">
+                        <path d="M6,10 L6,3" stroke="#5E7A58" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="6" cy="3" r="4" fill="#FFFDF7"/>
+                        <circle cx="6" cy="3" r="1.6" fill="#D49A6A"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- NAVIGASI 4 TAB AKTIVITAS INTERAKTIF                                   -->
+        <!-- ===================================================================== -->
+        <section class="w-full max-w-2xl mt-2">
+            <!-- Bar Tab -->
+            <div class="flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto pb-2 px-1 no-scrollbar" role="tablist">
+                <button type="button" role="tab" aria-selected="true" data-tab="care" class="tab-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-display font-semibold bg-bark text-cream shadow-sm transition-all cursor-pointer flex items-center gap-1.5">
+                    <span>🍎</span> Rawat & Gaya Bambi
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab="game" class="tab-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-display font-semibold theme-card theme-text hover:scale-103 transition-all cursor-pointer flex items-center gap-1.5">
+                    <span>🎮</span> Tangkap Biji Ek
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab="wheel" class="tab-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-display font-semibold theme-card theme-text hover:scale-103 transition-all cursor-pointer flex items-center gap-1.5">
+                    <span>🎡</span> Roda Misi Santai
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab="notes" class="tab-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-display font-semibold theme-card theme-text hover:scale-103 transition-all cursor-pointer flex items-center gap-1.5">
+                    <span>💌</span> Surat & Penyemangat
+                </button>
+            </div>
+
+            <!-- TAB 1: RAWAT & GAYA BAMBI -->
+            <div id="tabPanel-care" class="tab-panel theme-card rounded-3xl p-4 sm:p-5 mt-1 space-y-4">
+                <!-- 3 Tombol Interaksi Cepat -->
+                <div>
+                    <h2 class="font-display font-semibold text-sm sm:text-base theme-text mb-2 flex items-center gap-1.5">
+                        <span>🤝</span> Sapaan & Interaksi Cepat
+                    </h2>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" data-action="pet" class="quick-interact-btn py-2.5 px-2 rounded-2xl bg-peach/70 hover:bg-peach text-bark font-display font-semibold text-xs sm:text-sm shadow-2xs active:scale-95 transition-all cursor-pointer flex flex-col sm:flex-row items-center justify-center gap-1">
+                            <span class="text-base">🤚</span>
+                            <span>Elus Kepala</span>
+                        </button>
+                        <button type="button" data-action="pat" class="quick-interact-btn py-2.5 px-2 rounded-2xl bg-sageLight hover:bg-sage/40 text-bark font-display font-semibold text-xs sm:text-sm shadow-2xs active:scale-95 transition-all cursor-pointer flex flex-col sm:flex-row items-center justify-center gap-1">
+                            <span class="text-base">👏</span>
+                            <span>Tepuk Pundak</span>
+                        </button>
+                        <button type="button" data-action="highfive" class="quick-interact-btn py-2.5 px-2 rounded-2xl bg-honeyLight hover:bg-honey/60 text-bark font-display font-semibold text-xs sm:text-sm shadow-2xs active:scale-95 transition-all cursor-pointer flex flex-col sm:flex-row items-center justify-center gap-1">
+                            <span class="text-base">🙌</span>
+                            <span>Ajak Tos!</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pantry 5 Cemilan Hutan -->
+                <div>
+                    <h2 class="font-display font-semibold text-sm sm:text-base theme-text mb-2 flex items-center gap-1.5">
+                        <span>🧺</span> Pantry 5 Cemilan Hutan
+                    </h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                        <button type="button" data-snack="apple" class="snack-btn p-2.5 rounded-2xl bg-peach/65 hover:bg-peach text-bark flex flex-col items-center justify-center shadow-2xs active:scale-95 transition-all cursor-pointer">
+                            <span class="text-2xl mb-0.5">🍎</span>
+                            <span class="font-display font-semibold text-xs text-center">Apel Merah</span>
+                            <span class="text-[10px] font-bold text-caramelDark">+10 XP</span>
+                        </button>
+                        <button type="button" data-snack="berry" class="snack-btn p-2.5 rounded-2xl bg-pink-100 hover:bg-pink-200 text-bark flex flex-col items-center justify-center shadow-2xs active:scale-95 transition-all cursor-pointer">
+                            <span class="text-2xl mb-0.5">🍓</span>
+                            <span class="font-display font-semibold text-xs text-center">Beri Hutan</span>
+                            <span class="text-[10px] font-bold text-caramelDark">+12 XP</span>
+                        </button>
+                        <button type="button" data-snack="clover" class="snack-btn p-2.5 rounded-2xl bg-sageLight hover:bg-sage/40 text-bark flex flex-col items-center justify-center shadow-2xs active:scale-95 transition-all cursor-pointer">
+                            <span class="text-2xl mb-0.5">🍀</span>
+                            <span class="font-display font-semibold text-xs text-center">Semanggi Hoki</span>
+                            <span class="text-[10px] font-bold text-sageDark">+15 XP</span>
+                        </button>
+                        <button type="button" data-snack="cookie" class="snack-btn p-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-bark flex flex-col items-center justify-center shadow-2xs active:scale-95 transition-all cursor-pointer">
+                            <span class="text-2xl mb-0.5">🍪</span>
+                            <span class="font-display font-semibold text-xs text-center">Kue Kacang</span>
+                            <span class="text-[10px] font-bold text-caramelDark">+15 XP</span>
+                        </button>
+                        <button type="button" data-snack="tea" class="snack-btn col-span-2 sm:col-span-1 p-2.5 rounded-2xl bg-honeyLight hover:bg-honey/60 text-bark flex flex-col items-center justify-center shadow-2xs active:scale-95 transition-all cursor-pointer">
+                            <span class="text-2xl mb-0.5">🍵</span>
+                            <span class="font-display font-semibold text-xs text-center">Teh Chamomile</span>
+                            <span class="text-[10px] font-bold text-caramelDark">+20 XP</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lemari Aksesoris (Dress-Up) -->
+                <div>
+                    <h2 class="font-display font-semibold text-sm sm:text-base theme-text mb-2 flex items-center gap-1.5">
+                        <span>🎩</span> Lemari Aksesoris Bambi (Dress-Up)
+                    </h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                        <button type="button" data-acc="crown" class="acc-choice-btn p-2.5 rounded-2xl bg-white/90 hover:bg-white text-bark border border-caramelLight/40 flex flex-col items-center justify-center shadow-2xs active:scale-95 transition-all cursor-pointer">
+                            <span class="text-xl mb-0.5">🌼</span>
+                            <span class="font-display font-semibold text-xs text-center">Mahkota Daisy</span>
+                        </button>
+                        <button type="button" data-acc="hat" class="acc-choice-btn p-2.5 rounded-2xl bg-white/90 hover:bg-white text-bark border border-caramelLight/40 flex flex-col items-center justify-center shadow-2xs active:scale-95 transition-all cursor-pointer">
+                            <span class="text-xl mb-0.5">👒</span>
+                            <span class="font-display font-semibold text-xs text-center">Topi Petualang</span>
+                        </button>
+                        <button type="button" data-acc="glasses" class="acc-choice-btn p-2.5 rounded-2xl bg-white/90 hover:bg-white text-bark border border-caramelLight/40 flex flex-col items-center justify-center shadow-2xs active:scale-95 transition-all cursor-pointer">
+                            <span class="text-xl mb-0.5">😎</span>
+                            <span class="font-display font-semibold text-xs text-center">Kacamata Keren</span>
+                        </button>
+                        <button type="button" data-acc="scarf" class="acc-choice-btn p-2.5 rounded-2xl bg-white/90 hover:bg-white text-bark border border-caramelLight/40 flex flex-col items-center justify-center shadow-2xs active:scale-95 transition-all cursor-pointer">
+                            <span class="text-xl mb-0.5">🧣</span>
+                            <span class="font-display font-semibold text-xs text-center">Syal Rajut</span>
+                        </button>
+                        <button type="button" data-acc="none" class="acc-choice-btn col-span-2 sm:col-span-1 p-2.5 rounded-2xl bg-creamSoft hover:bg-white text-bark border border-bark/20 flex flex-col items-center justify-center shadow-2xs active:scale-95 transition-all cursor-pointer">
+                            <span class="text-xl mb-0.5">✨</span>
+                            <span class="font-display font-semibold text-xs text-center">Lepas Semua</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: MINI-GAME "TANGKAP BIJI EK" (20 DETIK) -->
+            <div id="tabPanel-game" class="tab-panel hidden theme-card rounded-3xl p-4 sm:p-5 mt-1">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h2 class="font-display font-bold text-base sm:text-lg theme-text">🎮 Tangkap Biji Ek (20 Detik)</h2>
+                        <p class="text-xs theme-muted">Tangkap 🌰 (+10) & 🍀 (+25), hindari ranting kayu 🪵 (-10)!</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-bold">
+                        <span class="bg-honeyLight text-bark px-3 py-1 rounded-full border border-honey">Skor: <strong id="currentGameScore">0</strong></span>
+                        <span class="bg-peach text-bark px-3 py-1 rounded-full border border-peachDark">Waktu: <strong id="currentGameTimer">20</strong>d</span>
+                    </div>
+                </div>
+
+                <!-- Arena Game -->
+                <div id="gameContainer" class="relative w-full h-64 sm:h-72 rounded-2xl overflow-hidden bg-gradient-to-b from-sageLight via-cream to-sage/30 border-2 border-sage/50 shadow-inner">
+                    <canvas id="acornCanvas" class="w-full h-full block touch-none"></canvas>
+
+                    <!-- Overlay Mulai / Hasil Akhir -->
+                    <div id="gameOverlayBox" class="absolute inset-0 bg-cream/90 backdrop-blur-xs flex flex-col items-center justify-center p-4 text-center text-bark">
+                        <span id="gameOverlayEmoji" class="text-4xl mb-1.5">🌰🍀</span>
+                        <h3 id="gameOverlayHeading" class="font-display font-bold text-lg">Siap Bantu Bambi Kumpulkan Biji Ek?</h3>
+                        <p id="gameOverlaySubtext" class="text-xs sm:text-sm text-bark/80 max-w-sm mt-1 mb-4">
+                            Geser jari/kursor di layar game, gunakan tombol Kiri/Kanan di bawah, atau tombol panah keyboard!
+                        </p>
+                        <button type="button" id="startGameBtn" class="px-6 py-2.5 rounded-full bg-caramel hover:bg-caramelDark text-white font-display font-bold text-sm shadow-md active:scale-95 transition-all cursor-pointer flex items-center gap-2">
+                            <span>▶️</span> <span id="startGameBtnLabel">Mulai Main (20 Detik)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kontrol Tombol Kiri / Kanan untuk Sentuhan Layar -->
+                <div class="mt-3 flex items-center justify-center gap-3">
+                    <button type="button" id="moveLeftBtn" class="flex-1 py-2.5 rounded-2xl bg-white/90 hover:bg-white text-bark border border-sage/40 font-display font-bold text-sm shadow-2xs active:scale-95 transition-all cursor-pointer">
+                        ⬅️ Geser Kiri
+                    </button>
+                    <button type="button" id="moveRightBtn" class="flex-1 py-2.5 rounded-2xl bg-white/90 hover:bg-white text-bark border border-sage/40 font-display font-bold text-sm shadow-2xs active:scale-95 transition-all cursor-pointer">
+                        Geser Kanan ➡️
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 3: RODA MISI SANTAI & KUPON TEMAN -->
+            <div id="tabPanel-wheel" class="tab-panel hidden theme-card rounded-3xl p-4 sm:p-5 mt-1">
+                <div class="text-center mb-3">
+                    <h2 class="font-display font-bold text-base sm:text-lg theme-text">🎡 Roda Misi Santai & Kupon Teman</h2>
+                    <p class="text-xs theme-muted">Putar roda keberuntungan untuk dapat misi santai atau kupon traktiran hari ini!</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-5 py-2">
+                    <!-- Roda SVG -->
+                    <div class="relative w-48 h-48 sm:w-52 sm:h-52 shrink-0 flex items-center justify-center">
+                        <!-- Penunjuk Atas -->
+                        <div class="absolute -top-2.5 z-20 w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[18px] border-t-caramelDark drop-shadow"></div>
+                        
+                        <div id="wheelDisc" class="wheel-rotator w-full h-full rounded-full border-4 border-white shadow-lg overflow-hidden">
+                            <svg viewBox="0 0 200 200" class="w-full h-full" aria-label="Roda Misi Santai">
+                                <path d="M100,100 L100,0 A100,100 0 0,1 186.6,50 Z" fill="#FADCD9"/>
+                                <path d="M100,100 L186.6,50 A100,100 0 0,1 186.6,150 Z" fill="#E8F3E8"/>
+                                <path d="M100,100 L186.6,150 A100,100 0 0,1 100,200 Z" fill="#FEF4DC"/>
+                                <path d="M100,100 L100,200 A100,100 0 0,1 13.4,150 Z" fill="#EBC29E"/>
+                                <path d="M100,100 L13.4,150 A100,100 0 0,1 13.4,50 Z" fill="#F6F0E4"/>
+                                <path d="M100,100 L13.4,50 A100,100 0 0,1 100,0 Z" fill="#CFE3CE"/>
+
+                                <text x="132" y="42" font-size="18" text-anchor="middle">🍦</text>
+                                <text x="162" y="105" font-size="18" text-anchor="middle">🧘‍♀️</text>
+                                <text x="132" y="168" font-size="18" text-anchor="middle">🌤️</text>
+                                <text x="68" y="168" font-size="18" text-anchor="middle">🎟️</text>
+                                <text x="38" y="105" font-size="18" text-anchor="middle">⚡</text>
+                                <text x="68" y="42" font-size="18" text-anchor="middle">💧</text>
+
+                                <circle cx="100" cy="100" r="22" fill="#FFFDF7" stroke="#D49A6A" stroke-width="3"/>
+                                <text x="100" y="106" font-size="16" text-anchor="middle">🦌</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Kotak Hasil Putaran -->
+                    <div class="flex-1 flex flex-col items-center sm:items-start text-center sm:text-left w-full">
+                        <div class="w-full bg-white/95 text-bark p-4 rounded-2xl border border-caramelLight/60 shadow-2xs min-h-[96px] flex flex-col justify-center">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sageDark mb-1">Hasil Roda Hutan:</span>
+                            <p id="wheelOutcomeText" class="font-display font-bold text-sm sm:text-base">
+                                Tekan tombol "Putar Roda" di bawah untuk melihat hasilmu hari ini! ✨
+                            </p>
+                        </div>
+
+                        <div class="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2 w-full">
+                            <button type="button" id="spinWheelBtn" class="px-5 py-2.5 rounded-full bg-caramel hover:bg-caramelDark text-white font-display font-bold text-xs sm:text-sm shadow-md active:scale-95 transition-all cursor-pointer flex items-center gap-1.5">
+                                <span>🎡</span> Putar Roda!
+                            </button>
+                            <button type="button" id="copyWheelResultBtn" class="hidden px-4 py-2.5 rounded-full bg-sage hover:bg-sageDark text-white font-display font-bold text-xs sm:text-sm shadow-sm active:scale-95 transition-all cursor-pointer flex items-center gap-1.5">
+                                <span>📋</span> Salin Hasil untuk Dikirim ke Teman
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: AMPLOP SURAT SAHABAT & KARTU PENYEMANGAT -->
+            <div id="tabPanel-notes" class="tab-panel hidden theme-card rounded-3xl p-4 sm:p-5 mt-1 space-y-4">
+                
+                <!-- Bagian A: Amplop Surat Sahabat Interaktif -->
+                <div class="bg-creamSoft/90 text-bark rounded-2xl p-4 border border-caramelLight/50">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <h2 class="font-display font-bold text-base sm:text-lg flex items-center gap-1.5">
+                            <span>💌</span> Amplop Surat Sahabat
+                        </h2>
+                        <button type="button" id="toggleEditLetterBtn" class="px-3 py-1 rounded-full bg-white hover:bg-peach/50 text-bark font-bold text-xs border border-caramelLight/60 transition-colors cursor-pointer">
+                            ✏️ Edit Nama & Isi Surat
+                        </button>
+                    </div>
+
+                    <!-- Tampilan Amplop Tertutup -->
+                    <div id="envelopeClosedState" class="flex flex-col items-center justify-center py-4 text-center">
+                        <div id="envelopeVisual" class="relative w-56 h-36 bg-caramelLight rounded-2xl shadow-md border-2 border-white flex items-center justify-center overflow-hidden cursor-pointer hover:scale-103 transition-transform">
+                            <!-- Tutup Segitiga Amplop -->
+                            <div class="envelope-flap absolute top-0 left-0 right-0 h-20 bg-caramel" style="clip-path: polygon(0 0, 50% 100%, 100% 0);"></div>
+                            <!-- Segel Daun -->
+                            <div class="relative z-10 w-11 h-11 rounded-full bg-sageLight border-2 border-white shadow flex items-center justify-center text-xl">
+                                🌿
+                            </div>
+                        </div>
+                        <p class="text-xs text-bark/80 mt-2.5 font-semibold">Ada catatan persahabatan khusus di dalam amplop ini!</p>
+                        <button type="button" id="openEnvelopeBtn" class="mt-2 px-5 py-2 rounded-full bg-caramel hover:bg-caramelDark text-white font-display font-bold text-xs sm:text-sm shadow-sm active:scale-95 transition-all cursor-pointer">
+                            Buka Amplop Surat ✨
+                        </button>
+                    </div>
+
+                    <!-- Tampilan Isi Surat Terbuka -->
+                    <div id="envelopeOpenedState" class="hidden bg-white rounded-2xl p-4 sm:p-5 border border-peachDark/60 shadow-inner space-y-3">
+                        <div class="flex items-center justify-between border-b border-creamSoft pb-2">
+                            <span class="font-display font-bold text-sm sm:text-base text-caramelDark">
+                                Untuk Sahabatku, <span id="letterToDisplay">Bambi Kecil</span> 🦌
+                            </span>
+                            <button type="button" id="closeEnvelopeBtn" class="text-xs font-bold text-bark/60 hover:text-bark cursor-pointer">
+                                Tutup Amplop ✖️
+                            </button>
+                        </div>
+                        <p id="letterBodyDisplay" class="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-bark/90 font-medium"></p>
+                        <div class="pt-2 border-t border-creamSoft flex items-center justify-between">
+                            <span class="text-xs text-bark/70">Salam hangat dari,</span>
+                            <span id="letterFromDisplay" class="font-display font-bold text-sm text-sageDark">Teman Baikmu 🌲</span>
+                        </div>
+                    </div>
+
+                    <!-- Form Edit Nama & Isi Surat -->
+                    <div id="envelopeEditState" class="hidden bg-white rounded-2xl p-4 border border-sage/50 space-y-3">
+                        <h3 class="font-display font-bold text-sm text-bark">✏️ Sesuaikan Nama & Pesan Persahabatan</h3>
+                        <div>
+                            <label for="editToInput" class="block text-xs font-bold text-bark/80 mb-1">Nama Panggilan Teman:</label>
+                            <input type="text" id="editToInput" maxlength="32" class="w-full px-3 py-2 rounded-xl border border-caramelLight/70 text-xs sm:text-sm text-bark focus:outline-none focus:border-caramel" placeholder="Contoh: Bambi Kecil">
+                        </div>
+                        <div>
+                            <label for="editBodyInput" class="block text-xs font-bold text-bark/80 mb-1">Isi Surat Sahabat:</label>
+                            <textarea id="editBodyInput" rows="4" maxlength="500" class="w-full px-3 py-2 rounded-xl border border-caramelLight/70 text-xs sm:text-sm text-bark focus:outline-none focus:border-caramel" placeholder="Tulis pesan penyemangat yang santai..."></textarea>
+                        </div>
+                        <div>
+                            <label for="editFromInput" class="block text-xs font-bold text-bark/80 mb-1">Nama Pengirim:</label>
+                            <input type="text" id="editFromInput" maxlength="32" class="w-full px-3 py-2 rounded-xl border border-caramelLight/70 text-xs sm:text-sm text-bark focus:outline-none focus:border-caramel" placeholder="Contoh: Teman Baikmu">
+                        </div>
+                        <div class="flex items-center justify-end gap-2 pt-1">
+                            <button type="button" id="cancelEditLetterBtn" class="px-4 py-1.5 rounded-full bg-creamSoft text-bark font-bold text-xs cursor-pointer">
+                                Batal
+                            </button>
+                            <button type="button" id="saveEditLetterBtn" class="px-4 py-1.5 rounded-full bg-sage hover:bg-sageDark text-white font-bold text-xs shadow-2xs cursor-pointer">
+                                Simpan Perubahan ✅
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bagian B: Generator Kartu Penyemangat & Pujian Harian (16 Kutipan) -->
+                <div class="bg-sageLight/90 text-bark rounded-2xl p-4 border border-sage/40 text-center">
+                    <div class="flex items-center justify-center gap-1.5 mb-1">
+                        <span class="text-base">🌸</span>
+                        <h3 class="font-display font-bold text-sm sm:text-base">Kartu Penyemangat & Pujian Harian</h3>
+                        <span id="quoteCounterBadge" class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-full text-sageDark">#1 / 16</span>
+                    </div>
+                    <p id="dailyQuoteText" class="font-display font-medium text-xs sm:text-sm text-bark/90 italic my-2.5 px-2 min-h-[44px] flex items-center justify-center">
+                        "Kamu itu tipe teman yang selalu bikin suasana ngobrol jadi seru dan ringan. Makasih ya udah jadi sahabat yang baik!"
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        <button type="button" id="nextQuoteBtn" class="px-4 py-2 rounded-full bg-white hover:bg-honeyLight text-bark font-display font-bold text-xs shadow-2xs active:scale-95 transition-all cursor-pointer flex items-center gap-1.5">
+                            <span>🔄</span> Kartu Acak Berikutnya
+                        </button>
+                        <button type="button" id="copyQuoteBtn" class="px-4 py-2 rounded-full bg-sageDark hover:bg-bark text-white font-display font-bold text-xs shadow-2xs active:scale-95 transition-all cursor-pointer flex items-center gap-1.5">
+                            <span>📋</span> Salin Kartu Ini
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 w-full text-center py-4 px-4 text-xs theme-muted font-semibold">
+        Dibuat khusus untuk menyemangati sahabat baikku, <span id="displayRecipientFooter" class="underline decoration-caramel">Bambi Kecil</span> 🦌🌿
+    </footer>
+
+    <!-- Notifikasi Toast Mengambang -->
+    <div id="toastBanner" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 bg-bark text-cream px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 text-xs sm:text-sm font-bold whitespace-nowrap">
+        <span id="toastEmoji">✨</span>
+        <span id="toastText">Berhasil!</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LOGIKA JAVASCRIPT MODULAR, BERSIH & AMAN DARI ERROR RUNTIME            -->
+    <!-- ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- 1. SAFE STORAGE HELPER (FALLBACK IN-MEMORY JIKA LOCALSTORAGE DIBLOKIR) ---
+            const memoryStore = {};
+            const safeStorage = {
+                get(key, fallback) {
+                    try {
+                        const raw = window.localStorage.getItem(key);
+                        return raw !== null ? JSON.parse(raw) : fallback;
+                    } catch (err) {
+                        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : fallback;
+                    }
+                },
+                set(key, value) {
+                    memoryStore[key] = value;
+                    try {
+                        window.localStorage.setItem(key, JSON.stringify(value));
+                    } catch (err) {
+                        // Tetap aman menggunakan memoryStore
+                    }
+                }
+            };
+
+            // --- 2. WEB AUDIO API (LONCENG HUTAN & EFEK SUARA AMAN) ---
+            let isAudioOn = true;
+            let audioContext = null;
+
+            function playForestTone(preset = 'chime') {
+                if (!isAudioOn) return;
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    if (!audioContext) {
+                        audioContext = new AudioCtx();
+                    }
+                    if (audioContext.state === 'suspended') {
+                        audioContext.resume();
+                    }
+
+                    const now = audioContext.currentTime;
+                    const scales = {
+                        chime: [523.25, 659.25, 783.99],
+                        happy: [587.33, 739.99, 880.00, 1174.66],
+                        sparkle: [659.25, 880.00, 1046.50],
+                        catch: [783.99, 1046.50],
+                        bonk: [220.00, 174.61],
+                        levelup: [523.25, 659.25, 783.99, 1046.50, 1318.51]
+                    };
+
+                    const notes = scales[preset] || scales.chime;
+                    notes.forEach((freq, i) => {
+                        const osc = audioContext.createOscillator();
+                        const gain = audioContext.createGain();
+                        osc.type = preset === 'bonk' ? 'triangle' : 'sine';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.065);
+
+                        gain.gain.setValueAtTime(0.001, now + i * 0.065);
+                        gain.gain.exponentialRampToValueAtTime(preset === 'bonk' ? 0.09 : 0.06, now + i * 0.065 + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.065 + (preset === 'catch' || preset === 'bonk' ? 0.3 : 0.75));
+
+                        osc.connect(gain);
+                        gain.connect(audioContext.destination);
+
+                        osc.start(now + i * 0.065);
+                        osc.stop(now + i * 0.065 + 0.8);
+                    });
+                } catch (err) {
+                    // Abaikan jika browser memblokir autoplay audio sebelum interaksi
+                }
+            }
+
+            const audioToggleBtn = document.getElementById('audioToggleBtn');
+            const audioIcon = document.getElementById('audioIcon');
+            const audioText = document.getElementById('audioText');
+
+            audioToggleBtn.addEventListener('click', () => {
+                isAudioOn = !isAudioOn;
+                audioIcon.textContent = isAudioOn ? '🔔' : '🔕';
+                audioText.textContent = isAudioOn ? 'Suara: Aktif' : 'Suara: Mati';
+                if (isAudioOn) {
+                    playForestTone('chime');
+                    showToast('🔔', 'Suara lonceng hutan aktif');
+                } else {
+                    showToast('🔕', 'Suara lonceng dimatikan');
+                }
+            });
+
+            // --- 3. TOAST & CLIPBOARD HELPER ---
+            let toastTimer = null;
+            const toastBanner = document.getElementById('toastBanner');
+            const toastEmoji = document.getElementById('toastEmoji');
+            const toastText = document.getElementById('toastText');
+
+            function showToast(emoji, message) {
+                toastEmoji.textContent = emoji;
+                toastText.textContent = message;
+                toastBanner.classList.remove('opacity-0', 'translate-y-4');
+                window.clearTimeout(toastTimer);
+                toastTimer = window.setTimeout(() => {
+                    toastBanner.classList.add('opacity-0', 'translate-y-4');
+                }, 2600);
+            }
+
+            async function copyTextSafely(text, successMsg) {
+                try {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(text);
+                        showToast('📋', successMsg);
+                        playForestTone('chime');
+                        return;
+                    }
+                } catch (err) {
+                    // Lanjut ke fallback textarea
+                }
+
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.left = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.focus();
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast('📋', successMsg);
+                    playForestTone('chime');
+                } catch (err) {
+                    showToast('✨', 'Teks siap disalin manual!');
+                }
+            }
+
+            // --- 4. TEMA SUASANA HUTAN (PAGI / SORE / MALAM) ---
+            const themeButtons = document.querySelectorAll('.theme-switch-btn');
+            function applyForestTheme(themeName) {
+                document.body.classList.remove('theme-morning', 'theme-sunset', 'theme-night');
+                if (themeName === 'sunset') document.body.classList.add('theme-sunset');
+                if (themeName === 'night') document.body.classList.add('theme-night');
+
+                themeButtons.forEach(btn => {
+                    const isMatch = btn.id === `themeBtn-${themeName}`;
+                    if (isMatch) {
+                        btn.classList.add('bg-honeyLight', 'text-bark', 'shadow-2xs');
+                        btn.classList.remove('theme-text');
+                    } else {
+                        btn.classList.remove('bg-honeyLight', 'text-bark', 'shadow-2xs');
+                        btn.classList.add('theme-text');
+                    }
+                });
+
+                safeStorage.set('bambi_theme', themeName);
+            }
+
+            document.getElementById('themeBtn-morning').addEventListener('click', () => {
+                applyForestTheme('morning');
+                playForestTone('chime');
+                showToast('☀️', 'Suasana Pagi Cerah di hutan');
+            });
+            document.getElementById('themeBtn-sunset').addEventListener('click', () => {
+                applyForestTheme('sunset');
+                playForestTone('chime');
+                showToast('🌅', 'Suasana Sore Senja yang hangat');
+            });
+            document.getElementById('themeBtn-night').addEventListener('click', () => {
+                applyForestTheme('night');
+                playForestTone('sparkle');
+                showToast('🌙', 'Suasana Malam Kunang-kunang');
+            });
+
+            applyForestTheme(safeStorage.get('bambi_theme', 'morning'));
+
+            // --- 5. SISTEM LEVEL PERSAHABATAN & XP ---
+            const levels = [
+                { lv: 1, min: 0, label: 'Teman Sapa Hutan', mood: 'Ceria & Santai' },
+                { lv: 2, min: 50, label: 'Partner Ngobrol Asyik', mood: 'Semangat 100% ✨' },
+                { lv: 3, min: 130, label: 'Sobat Kental Rimba', mood: 'Happy Maksimal 🌟' },
+                { lv: 4, min: 240, label: 'Bestie Andalan Bambi', mood: 'Super Energik ⚡' },
+                { lv: 5, min: 380, label: 'Legenda Hutan Dongeng', mood: 'Juara Hutan 👑' }
+            ];
+
+            let stats = safeStorage.get('bambi_stats', { xp: 0, snacks: 0, bestScore: 0 });
+            let currentLv = 1;
+
+            function refreshLevelUI(announceLevelUp = false) {
+                let activeLv = levels[0];
+                let nextLv = levels[1];
+
+                for (let i = 0; i < levels.length; i++) {
+                    if (stats.xp >= levels[i].min) {
+                        activeLv = levels[i];
+                        nextLv = levels[i + 1] || null;
+                    }
+                }
+
+                if (announceLevelUp && activeLv.lv > currentLv) {
+                    playForestTone('levelup');
+                    spawnParticles(['🎉', '🏅', '✨', '🌟'], 8);
+                    showToast('🏅', `Naik ke Lv. ${activeLv.lv}: ${activeLv.label}!`);
+                }
+                currentLv = activeLv.lv;
+
+                document.getElementById('levelBadgeText').textContent = `Lv. ${activeLv.lv} — ${activeLv.label}`;
+                document.getElementById('moodStatusText').textContent = activeLv.mood;
+                document.getElementById('snackCountText').textContent = stats.snacks;
+                document.getElementById('bestGameScoreText').textContent = stats.bestScore;
+
+                if (nextLv) {
+                    const pct = Math.min(100, Math.max(8, Math.round(((stats.xp - activeLv.min) / (nextLv.min - activeLv.min)) * 100)));
+                    document.getElementById('xpValueText').textContent = `${stats.xp} / ${nextLv.min} XP`;
+                    document.getElementById('xpFillBar').style.width = `${pct}%`;
+                } else {
+                    document.getElementById('xpValueText').textContent = `${stats.xp} XP (MAX)`;
+                    document.getElementById('xpFillBar').style.width = '100%';
+                }
+
+                safeStorage.set('bambi_stats', stats);
+            }
+
+            function gainXP(points) {
+                stats.xp += points;
+                refreshLevelUI(true);
+            }
+
+            refreshLevelUI(false);
+
+            // --- 6. MASKOT BAMBI INTERAKTIF, PARTIKEL & AKSESORIS ---
+            const bambiMascotBox = document.getElementById('bambiMascotBox');
+            const speechBubbleBox = document.getElementById('speechBubbleBox');
+            const bambiSpeechText = document.getElementById('bambiSpeechText');
+            const particleLayer = document.getElementById('particleLayer');
+
+            function spawnParticles(emojis, count = 6) {
+                for (let i = 0; i < count; i++) {
+                    const span = document.createElement('span');
+                    span.className = 'particle-item text-xl sm:text-2xl';
+                    span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    span.style.left = `${22 + Math.random() * 56}%`;
+                    span.style.top = `${28 + Math.random() * 42}%`;
+                    span.style.animationDelay = `${i * 0.06}s`;
+                    particleLayer.appendChild(span);
+                    window.setTimeout(() => span.remove(), 1450);
+                }
+            }
+
+            function triggerBambiReaction(quote, emojis, tone = 'chime', bounce = false) {
+                bambiMascotBox.classList.remove('anim-wiggle', 'anim-bounce');
+                void bambiMascotBox.offsetWidth;
+                bambiMascotBox.classList.add('anim-wiggle');
+                if (bounce) bambiMascotBox.classList.add('anim-bounce');
+
+                speechBubbleBox.classList.add('scale-105');
+                bambiSpeechText.textContent = `"${quote}"`;
+                window.setTimeout(() => speechBubbleBox.classList.remove('scale-105'), 220);
+
+                spawnParticles(emojis, 6);
+                playForestTone(tone);
+            }
+
+            const quickDialogs = {
+                pet: [
+                    "Hihi, geli tau kepalaku dielus! Makasih teman baik~ 🦌✨",
+                    "Telingaku langsung gerak senang dengar sapaanmu! 🌿",
+                    "Halo Bestie! Jangan lupa minum air putih hari ini ya! 💧"
+                ],
+                pat: [
+                    "Siap! Makasih tepukan semangatnya, kita pasti bisa lewatin hari ini! 💪🦌",
+                    "Pundak Bambi langsung rileks! Kalau capek, istirahat sebentar ya~ 🍀",
+                    "Semangat terus buat semua aktivitasmu hari ini, teman! 🌟"
+                ],
+                highfive: [
+                    "PLAK! Tos paling kompak se-hutan dongeng! 🙌✨",
+                    "Keren! Energi positif kita langsung nyambung 100%! ⚡🦌",
+                    "Wih mantap! Hari ini pasti bakal seru dan lancar banget! 🎉"
+                ]
+            };
+
+            bambiMascotBox.addEventListener('click', () => {
+                const list = quickDialogs.pet;
+                const msg = list[Math.floor(Math.random() * list.length)];
+                gainXP(5);
+                triggerBambiReaction(msg, ['✨', '🌿', '🍀', '⭐'], 'chime', false);
+            });
+
+            document.querySelectorAll('.quick-interact-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const action = btn.dataset.action || 'pet';
+                    const list = quickDialogs[action] || quickDialogs.pet;
+                    const msg = list[Math.floor(Math.random() * list.length)];
+                    const iconSet = action === 'highfive' ? ['🙌', '⚡', '🎉'] : action === 'pat' ? ['💪', '🍀', '✨'] : ['🦌', '🌿', '✨'];
+                    gainXP(6);
+                    triggerBambiReaction(msg, iconSet, action === 'highfive' ? 'happy' : 'chime', action === 'highfive');
+                });
+            });
+
+            // Pantry 5 Cemilan Hutan
+            const snackConfig = {
+                apple: { xp: 10, icons: ['🍎', '✨', '🍃'], quote: "Kriuk! Apel merahnya renyah dan manis banget! Makasih Bestie! 🍎✨" },
+                berry: { xp: 12, icons: ['🍓', '🍒', '✨'], quote: "Nyam-nyam! Beri hutannya segar banget, langsung bikin melek! 🍓🌿" },
+                clover: { xp: 15, icons: ['🍀', '✨', '🌟'], quote: "Semanggi berdaun empat! Semoga hari ini kamu ketiban banyak hoki! 🍀✨" },
+                cookie: { xp: 15, icons: ['🍪', '✨', '🎶'], quote: "Kriuk nyam! Kue kacang hutan hangat buatan teman memang juara! 🍪🎶" },
+                tea: { xp: 20, icons: ['🍵', '🌼', '☁️'], quote: "Slurp~ Teh chamomile hangatnya bikin pikiran langsung adem dan rileks! 🍵🌼" }
+            };
+
+            document.querySelectorAll('.snack-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.dataset.snack;
+                    const item = snackConfig[key];
+                    if (!item) return;
+                    stats.snacks += 1;
+                    gainXP(item.xp);
+                    triggerBambiReaction(item.quote, item.icons, 'happy', true);
+                });
+            });
+
+            // Dress-Up Aksesoris
+            function equipBambiAccessory(accKey) {
+                const layers = ['layerCrown', 'layerHat', 'layerGlasses', 'layerScarf'];
+                layers.forEach(id => document.getElementById(id).classList.add('hidden'));
+                document.getElementById('layerDefaultCollar').classList.remove('hidden');
+
+                document.querySelectorAll('.acc-choice-btn').forEach(b => {
+                    b.classList.remove('ring-2', 'ring-caramel');
+                });
+                const activeBtn = document.querySelector(`.acc-choice-btn[data-acc="${accKey}"]`);
+                if (activeBtn) activeBtn.classList.add('ring-2', 'ring-caramel');
+
+                let quote = "Gaya alami Bambi siap beraktivitas! 🦌🌿";
+                if (accKey === 'crown') {
+                    document.getElementById('layerCrown').classList.remove('hidden');
+                    quote = "Mahkota bunga daisy! Kelihatan seger dan estetik banget kan? 🌼✨";
+                } else if (accKey === 'hat') {
+                    document.getElementById('layerHat').classList.remove('hidden');
+                    quote = "Topi petualang siap! Ayo jelajahi hutan dongeng bareng! 👒🌲";
+                } else if (accKey === 'glasses') {
+                    document.getElementById('layerGlasses').classList.remove('hidden');
+                    quote = "Wih, mode Bambi super keren dan anti-silau aktif! 😎⚡";
+                } else if (accKey === 'scarf') {
+                    document.getElementById('layerScarf').classList.remove('hidden');
+                    document.getElementById('layerDefaultCollar').classList.add('hidden');
+                    quote = "Syal rajutnya hangat dan nyaman banget buat cuaca sejuk! 🧣☕";
+                }
+
+                safeStorage.set('bambi_acc', accKey);
+                gainXP(5);
+                triggerBambiReaction(quote, ['🎩', '✨', '🌟'], 'sparkle', true);
+            }
+
+            document.querySelectorAll('.acc-choice-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    equipBambiAccessory(btn.dataset.acc);
+                });
+            });
+
+            // Muat aksesoris tersimpan tanpa memicu suara saat awal buka halaman
+            const savedAcc = safeStorage.get('bambi_acc', 'none');
+            if (savedAcc && savedAcc !== 'none') {
+                const mapId = { crown: 'layerCrown', hat: 'layerHat', glasses: 'layerGlasses', scarf: 'layerScarf' };
+                if (mapId[savedAcc]) {
+                    document.getElementById(mapId[savedAcc]).classList.remove('hidden');
+                    if (savedAcc === 'scarf') document.getElementById('layerDefaultCollar').classList.add('hidden');
+                }
+            }
+
+            // --- 7. NAVIGASI 4 TAB AKTIVITAS ---
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+
+            function openTab(tabKey) {
+                tabButtons.forEach(btn => {
+                    const active = btn.dataset.tab === tabKey;
+                    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+                    if (active) {
+                        btn.className = 'tab-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-display font-semibold bg-bark text-cream shadow-sm transition-all cursor-pointer flex items-center gap-1.5';
+                    } else {
+                        btn.className = 'tab-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-display font-semibold theme-card theme-text hover:scale-103 transition-all cursor-pointer flex items-center gap-1.5';
+                    }
+                });
+
+                tabPanels.forEach(panel => {
+                    if (panel.id === `tabPanel-${tabKey}`) {
+                        panel.classList.remove('hidden');
+                    } else {
+                        panel.classList.add('hidden');
+                    }
+                });
+
+                if (tabKey === 'game') {
+                    resizeAcornCanvas();
+                }
+            }
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    openTab(btn.dataset.tab);
+                    playForestTone('chime');
+                });
+            });
+
+            // --- 8. MINI-GAME "TANGKAP BIJI EK" (20 DETIK, BEBAS MEMORY LEAK) ---
+            const acornCanvas = document.getElementById('acornCanvas');
+            const acornCtx = acornCanvas.getContext('2d');
+            const gameContainer = document.getElementById('gameContainer');
+            const gameOverlayBox = document.getElementById('gameOverlayBox');
+            const currentGameScoreEl = document.getElementById('currentGameScore');
+            const currentGameTimerEl = document.getElementById('currentGameTimer');
+
+            let isGameRunning = false;
+            let gameScore = 0;
+            let gameSecondsLeft = 20;
+            let countdownTimerId = null;
+            let animFrameId = null;
+            let drops = [];
+            let bambiPosX = 0.5;
+            const keyState = { left: false, right: false };
+
+            function resizeAcornCanvas() {
+                if (!gameContainer) return;
+                acornCanvas.width = gameContainer.clientWidth || 320;
+                acornCanvas.height = gameContainer.clientHeight || 260;
+                if (!isGameRunning) {
+                    acornCtx.clearRect(0, 0, acornCanvas.width, acornCanvas.height);
+                    acornCtx.font = '34px sans-serif';
+                    acornCtx.textAlign = 'center';
+                    acornCtx.fillText('🦌', acornCanvas.width * 0.5, acornCanvas.height - 24);
+                }
+            }
+
+            function cleanupGameLoops() {
+                if (countdownTimerId !== null) {
+                    window.clearInterval(countdownTimerId);
+                    countdownTimerId = null;
+                }
+                if (animFrameId !== null) {
+                    window.cancelAnimationFrame(animFrameId);
+                    animFrameId = null;
+                }
+            }
+
+            function startAcornGame() {
+                cleanupGameLoops();
+                resizeAcornCanvas();
+
+                isGameRunning = true;
+                gameScore = 0;
+                gameSecondsLeft = 20;
+                drops = [];
+                bambiPosX = 0.5;
+
+                currentGameScoreEl.textContent = '0';
+                currentGameTimerEl.textContent = '20';
+                gameOverlayBox.classList.add('hidden');
+                playForestTone('happy');
+
+                countdownTimerId = window.setInterval(() => {
+                    gameSecondsLeft -= 1;
+                    currentGameTimerEl.textContent = String(Math.max(0, gameSecondsLeft));
+                    if (gameSecondsLeft <= 0) {
+                        finishAcornGame();
+                    }
+                }, 1000);
+
+                animFrameId = window.requestAnimationFrame(stepAcornGame);
+            }
+
+            function finishAcornGame() {
+                isGameRunning = false;
+                cleanupGameLoops();
+
+                if (gameScore > stats.bestScore) {
+                    stats.bestScore = gameScore;
+                }
+                const earnedXP = Math.max(10, Math.floor(gameScore / 5));
+                gainXP(earnedXP);
+                playForestTone('levelup');
+
+                let resultComment = "Refleksmu keren banget! Bambi kenyang biji ek hari ini! 🌰🎉";
+                if (gameScore >= 140) resultComment = "LUAR BIASA! Rekor kecepatan tangan se-hutan dongeng! 🏆⚡";
+                else if (gameScore <= 20) resultComment = "Hihi santai aja, ranting kayunya memang iseng! Coba lagi yuk! 🪵😄";
+
+                document.getElementById('gameOverlayEmoji').textContent = gameScore >= 90 ? '🏆🌰' : '🦌✨';
+                document.getElementById('gameOverlayHeading').textContent = `Waktu Habis! Skor: ${gameScore} (+${earnedXP} XP)`;
+                document.getElementById('gameOverlaySubtext').textContent = resultComment;
+                document.getElementById('startGameBtnLabel').textContent = 'Main Lagi (20 Detik)';
+                gameOverlayBox.classList.remove('hidden');
+
+                triggerBambiReaction(resultComment, ['🌰', '🏆', '✨'], 'happy', true);
+            }
+
+            function stepAcornGame() {
+                if (!isGameRunning) return;
+
+                if (keyState.left) bambiPosX = Math.max(0.08, bambiPosX - 0.02);
+                if (keyState.right) bambiPosX = Math.min(0.92, bambiPosX + 0.02);
+
+                const w = acornCanvas.width;
+                const h = acornCanvas.height;
+                acornCtx.clearRect(0, 0, w, h);
+
+                // Munculkan item baru
+                if (Math.random() < 0.055) {
+                    const roll = Math.random();
+                    let spec = { icon: '🌰', pts: 10, vy: 2.5 + Math.random() * 1.4 };
+                    if (roll > 0.78) {
+                        spec = { icon: '🪵', pts: -10, vy: 2.9 + Math.random() * 1.4 };
+                    } else if (roll > 0.60) {
+                        spec = { icon: '🍀', pts: 25, vy: 3.2 + Math.random() * 1.2 };
+                    }
+                    drops.push({
+                        x: 24 + Math.random() * Math.max(40, w - 48),
+                        y: -18,
+                        ...spec
+                    });
+                }
+
+                const px = bambiPosX * w;
+                const py = h - 28;
+
+                // Bayangan Bambi
+                acornCtx.fillStyle = 'rgba(94, 122, 88, 0.3)';
+                acornCtx.beginPath();
+                acornCtx.ellipse(px, h - 10, 26, 6, 0, 0, Math.PI * 2);
+                acornCtx.fill();
+
+                // Karakter Bambi
+                acornCtx.font = '34px sans-serif';
+                acornCtx.textAlign = 'center';
+                acornCtx.textBaseline = 'middle';
+                acornCtx.fillText('🦌', px, py);
+
+                // Update item jatuh
+                acornCtx.font = '24px sans-serif';
+                for (let i = drops.length - 1; i >= 0; i--) {
+                    const d = drops[i];
+                    d.y += d.vy;
+                    acornCtx.fillText(d.icon, d.x, d.y);
+
+                    if (Math.hypot(d.x - px, d.y - py) < 32) {
+                        gameScore = Math.max(0, gameScore + d.pts);
+                        currentGameScoreEl.textContent = String(gameScore);
+                        playForestTone(d.pts > 0 ? 'catch' : 'bonk');
+                        drops.splice(i, 1);
+                        continue;
+                    }
+
+                    if (d.y > h + 24) {
+                        drops.splice(i, 1);
+                    }
+                }
+
+                animFrameId = window.requestAnimationFrame(stepAcornGame);
+            }
+
+            document.getElementById('startGameBtn').addEventListener('click', startAcornGame);
+
+            function shiftBambiGame(deltaRatio) {
+                if (!isGameRunning) return;
+                bambiPosX = Math.max(0.08, Math.min(0.92, bambiPosX + deltaRatio));
+            }
+
+            document.getElementById('moveLeftBtn').addEventListener('click', () => shiftBambiGame(-0.12));
+            document.getElementById('moveRightBtn').addEventListener('click', () => shiftBambiGame(0.12));
+
+            function updatePointerPosition(clientX) {
+                if (!isGameRunning) return;
+                const rect = acornCanvas.getBoundingClientRect();
+                if (rect.width > 0) {
+                    const rel = (clientX - rect.left) / rect.width;
+                    bambiPosX = Math.max(0.08, Math.min(0.92, rel));
+                }
+            }
+
+            acornCanvas.addEventListener('pointerdown', e => updatePointerPosition(e.clientX));
+            acornCanvas.addEventListener('pointermove', e => updatePointerPosition(e.clientX));
+
+            window.addEventListener('keydown', e => {
+                if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keyState.left = true;
+                if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keyState.right = true;
+            });
+            window.addEventListener('keyup', e => {
+                if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keyState.left = false;
+                if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keyState.right = false;
+            });
+
+            window.addEventListener('resize', () => {
+                if (!document.getElementById('tabPanel-game').classList.contains('hidden')) {
+                    resizeAcornCanvas();
+                }
+            });
+
+            // --- 9. RODA MISI SANTAI & KUPON TEMAN ---
+            const wheelPrizes = [
+                { icon: '🍦', label: 'Klaim Traktiran Es Krim / Kopi dari pengirim website ini!' },
+                { icon: '🧘‍♀️', label: 'Wajib Istirahat 15 Menit dari layar & tarik napas rileks!' },
+                { icon: '🌤️', label: 'Kirim Foto Langit Hari Ini ke chat temanmu!' },
+                { icon: '🎟️', label: 'Voucher Bebas Mengeluh 1 Hari penuh (siap didengarkan kapan aja)!' },
+                { icon: '⚡', label: 'Dapat Semangat Ekstra 1000% untuk semua urusanmu hari ini!' },
+                { icon: '💧', label: 'Waktunya Minum Air Putih segelas penuh sekarang juga!' }
+            ];
+
+            let wheelAngle = 0;
+            let isSpinning = false;
+            let latestWheelResult = '';
+
+            const wheelDisc = document.getElementById('wheelDisc');
+            const wheelOutcomeText = document.getElementById('wheelOutcomeText');
+            const spinWheelBtn = document.getElementById('spinWheelBtn');
+            const copyWheelResultBtn = document.getElementById('copyWheelResultBtn');
+
+            spinWheelBtn.addEventListener('click', () => {
+                if (isSpinning) return;
+                isSpinning = true;
+                spinWheelBtn.disabled = true;
+                spinWheelBtn.classList.add('opacity-60');
+                copyWheelResultBtn.classList.add('hidden');
+                wheelOutcomeText.textContent = 'Roda hutan sedang berputar... 🎡✨';
+                playForestTone('sparkle');
+
+                const pickedIdx = Math.floor(Math.random() * wheelPrizes.length);
+                const sliceDeg = 360 / wheelPrizes.length;
+                const stopDeg = 360 - (pickedIdx * sliceDeg + sliceDeg / 2);
+                const spins = 360 * (4 + Math.floor(Math.random() * 2));
+                wheelAngle += spins + ((stopDeg - (wheelAngle % 360) + 360) % 360);
+
+                wheelDisc.style.transform = `rotate(${wheelAngle}deg)`;
+
+                window.setTimeout(() => {
+                    isSpinning = false;
+                    spinWheelBtn.disabled = false;
+                    spinWheelBtn.classList.remove('opacity-60');
+
+                    const prize = wheelPrizes[pickedIdx];
+                    latestWheelResult = `${prize.icon} ${prize.label}`;
+                    wheelOutcomeText.textContent = latestWheelResult;
+                    copyWheelResultBtn.classList.remove('hidden');
+
+                    gainXP(15);
+                    triggerBambiReaction(`Hasil roda keluar! ${prize.label}`, [prize.icon, '✨', '🎉'], 'happy', true);
+                }, 3650);
+            });
+
+            copyWheelResultBtn.addEventListener('click', () => {
+                if (!latestWheelResult) return;
+                const msg = `🦌 Hasil Roda Misi Santai Bambi Kecil:\n"${latestWheelResult}"\n(Bukti sah dari Dunia Kecil Bambi ✨)`;
+                copyTextSafely(msg, 'Hasil roda disalin! Tinggal kirim ke chat temanmu~');
+            });
+
+            // --- 10. AMPLOP SURAT SAHABAT & KARTU PENYEMANGAT (16 KUTIPAN) ---
+            const defaultLetter = {
+                to: 'Bambi Kecil',
+                body: 'Makasih ya sudah jadi teman yang selalu asyik diajak ngobrol, ramah, dan bawa energi positif—persis kayak Bambi kecil yang bikin suasana hutan jadi ceria!\n\nKalau hari ini lagi capek sama tugas, kerjaan, atau jadwal yang padat, jangan lupa istirahat sebentar dan minum air putih yang cukup. Kamu sudah melakukan yang terbaik hari ini. Semangat terus ya, Bestie! 🦌✨',
+                from: 'Teman Baikmu di Hutan 🌲'
+            };
+
+            let savedLetter = safeStorage.get('bambi_letter_data', defaultLetter);
+
+            function renderLetterData() {
+                document.getElementById('displayRecipientHeader').textContent = savedLetter.to;
+                document.getElementById('displayRecipientHero').textContent = savedLetter.to;
+                document.getElementById('displayRecipientFooter').textContent = savedLetter.to;
+                document.getElementById('letterToDisplay').textContent = savedLetter.to;
+                document.getElementById('letterBodyDisplay').textContent = savedLetter.body;
+                document.getElementById('letterFromDisplay').textContent = savedLetter.from;
+            }
+            renderLetterData();
+
+            const envelopeClosedState = document.getElementById('envelopeClosedState');
+            const envelopeOpenedState = document.getElementById('envelopeOpenedState');
+            const envelopeEditState = document.getElementById('envelopeEditState');
+            const envelopeVisual = document.getElementById('envelopeVisual');
+
+            function openEnvelopeLetter() {
+                envelopeVisual.classList.add('envelope-open');
+                playForestTone('happy');
+                window.setTimeout(() => {
+                    envelopeClosedState.classList.add('hidden');
+                    envelopeEditState.classList.add('hidden');
+                    envelopeOpenedState.classList.remove('hidden');
+                    gainXP(10);
+                    spawnParticles(['💌', '✨', '🌿', '🍀'], 6);
+                }, 320);
+            }
+
+            document.getElementById('openEnvelopeBtn').addEventListener('click', openEnvelopeLetter);
+            envelopeVisual.addEventListener('click', openEnvelopeLetter);
+
+            document.getElementById('closeEnvelopeBtn').addEventListener('click', () => {
+                envelopeVisual.classList.remove('envelope-open');
+                envelopeOpenedState.classList.add('hidden');
+                envelopeClosedState.classList.remove('hidden');
+                playForestTone('chime');
+            });
+
+            document.getElementById('toggleEditLetterBtn').addEventListener('click', () => {
+                document.getElementById('editToInput').value = savedLetter.to;
+                document.getElementById('editBodyInput').value = savedLetter.body;
+                document.getElementById('editFromInput').value = savedLetter.from;
+
+                envelopeClosedState.classList.add('hidden');
+                envelopeOpenedState.classList.add('hidden');
+                envelopeEditState.classList.remove('hidden');
+            });
+
+            document.getElementById('cancelEditLetterBtn').addEventListener('click', () => {
+                envelopeEditState.classList.add('hidden');
+                envelopeOpenedState.classList.remove('hidden');
+            });
+
+            document.getElementById('saveEditLetterBtn').addEventListener('click', () => {
+                const newTo = document.getElementById('editToInput').value.trim() || defaultLetter.to;
+                const newBody = document.getElementById('editBodyInput').value.trim() || defaultLetter.body;
+                const newFrom = document.getElementById('editFromInput').value.trim() || defaultLetter.from;
+
+                savedLetter = { to: newTo, body: newBody, from: newFrom };
+                safeStorage.set('bambi_letter_data', savedLetter);
+                renderLetterData();
+
+                envelopeEditState.classList.add('hidden');
+                envelopeOpenedState.classList.remove('hidden');
+                playForestTone('happy');
+                showToast('✅', 'Nama & isi surat sahabat berhasil disimpan!');
+            });
+
+            // 16 Kutipan Persahabatan & Penyemangat Harian (Ceria, Suportif, Non-Romantis)
+            const cheerQuotes = [
+                "Kamu itu tipe teman yang selalu bikin suasana ngobrol jadi seru dan ringan. Makasih ya udah jadi sahabat yang baik!",
+                "Vibes positifmu menular banget, makasih ya udah selalu bawa energi ceria setiap kali kita ketemu atau chat! ✨",
+                "Kalau lagi capek, ingat kalau kamu sudah berusaha maksimal hari ini! Istirahat dulu sebentar ya, Bambi kecil. 🌿",
+                "Punya teman sepertimu itu bikin hari-hari terasa lebih santai dan menyenangkan. Tetap jadi diri sendiri yang keren ya! 🦌",
+                "Apapun kesibukanmu hari ini, semoga semuanya lancar dan penuh kejutan menyenangkan! ☀️",
+                "Kamu jauh lebih tangguh dan hebat daripada yang sering kamu kira. Terus melangkah dengan percaya diri ya! 💫",
+                "Jangan lupa kasih apresiasi buat diri sendiri hari ini karena sudah bertahan melewati jadwal yang padat! 🏅",
+                "Kebaikan dan keramahanmu itu ibarat sinar matahari pagi di hutan dongeng—bikin adem semua orang di sekitarmu! 🌸",
+                "Kalau lagi bingung atau butuh teman cerita random, ingat pintu hutan Bambi selalu terbuka kapan aja! 🌲",
+                "Semoga hari ini kamu ketemu banyak hal kecil yang bikin ketawa lepas dan mood naik drastis! 😄✨",
+                "Kamu punya selera humor dan cara pandang yang asyik banget. Beruntung banget bisa berteman sama kamu! 🙌",
+                "Ingat aturan hutan hari ini: kerja/belajar boleh serius, tapi jangan sampai lupa makan enak dan minum cukup! 🍎💧",
+                "Setiap langkah kecil yang kamu ambil hari ini tetap berarti. Pelan-pelan aja, yang penting terus jalan! 🍀",
+                "Terima kasih sudah jadi pendengar yang baik dan teman diskusi yang selalu suportif! 🌟",
+                "Semoga sisa harimu berjalan mulus tanpa drama, penuh tawa, dan ditutup dengan istirahat yang nyenyak! 🌙✨",
+                "Tetap semangat, Bambi kecil! Dunia selalu butuh lebih banyak orang baik dan ceria seperti kamu! 🦌🎉"
+            ];
+
+            let quoteIndex = 0;
+            const dailyQuoteText = document.getElementById('dailyQuoteText');
+            const quoteCounterBadge = document.getElementById('quoteCounterBadge');
+
+            document.getElementById('nextQuoteBtn').addEventListener('click', () => {
+                let nextIdx = quoteIndex;
+                while (nextIdx === quoteIndex && cheerQuotes.length > 1) {
+                    nextIdx = Math.floor(Math.random() * cheerQuotes.length);
+                }
+                quoteIndex = nextIdx;
+                dailyQuoteText.textContent = `"${cheerQuotes[quoteIndex]}"`;
+                quoteCounterBadge.textContent = `#${quoteIndex + 1} / ${cheerQuotes.length}`;
+                playForestTone('sparkle');
+            });
+
+            document.getElementById('copyQuoteBtn').addEventListener('click', () => {
+                copyTextSafely(cheerQuotes[quoteIndex], 'Kartu penyemangat berhasil disalin!');
+            });
+        });
+    </script>
+</body>
+</html>
+```
